@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS — Prasanna Modi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050d14;--bg2:#081420;--bg3:#0c1c2e;--bg4:#11243c;--bd:#142840;--bd2:#1a3550;--bd3:#224466;
+--neon:#00d97e;--na:rgba(0,217,126,.12);--ng:rgba(0,217,126,.25);
+--blue:#4a9eff;--ba:rgba(74,158,255,.1);--ora:#f7a535;--oa:rgba(247,165,53,.1);
+--red:#f26d6d;--ra:rgba(242,109,109,.1);--pur:#a78bfa;--pa:rgba(167,139,250,.1);
+--tx:#d8eaf8;--tx2:#5a8ba8;--tx3:#2a4a62;--fnt:'Inter',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--fnt);background:var(--bg);color:var(--tx);font-size:13px;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,217,126,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,126,.02) 1px,transparent 1px);background-size:52px 52px;pointer-events:none;z-index:0}
+.app{position:relative;z-index:1}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bd3);border-radius:4px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px;background:rgba(5,13,20,.97);border-bottom:1px solid var(--bd2);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{font-size:17px;font-weight:900;letter-spacing:.22em}.logo span{color:var(--neon);text-shadow:0 0 14px rgba(0,217,126,.5)}
+.logo-sub{font-size:11px;color:var(--tx3);margin-left:14px}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.scan-ts{font-size:11px;color:var(--tx3)}
+.live{display:flex;align-items:center;gap:6px;background:var(--na);border:1px solid rgba(0,217,126,.25);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--neon);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon);animation:lp 2s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.4;transform:scale(.7)}}
+.nav{display:flex;background:rgba(8,20,32,.97);border-bottom:1px solid var(--bd2);padding:0 20px;overflow-x:auto;position:sticky;top:56px;z-index:99}
+.nav::-webkit-scrollbar{display:none}
+.nt{background:none;border:none;border-bottom:2px solid transparent;color:var(--tx2);padding:13px 18px;cursor:pointer;font-size:12px;font-weight:500;font-family:var(--fnt);white-space:nowrap;transition:all .2s}
+.nt:hover{color:var(--tx)}.nt.on{color:var(--neon);border-bottom-color:var(--neon)}
+.nbadge{background:var(--red);color:#fff;border-radius:10px;padding:1px 5px;font-size:9px;font-weight:800}
+.main{padding:20px 24px;min-height:calc(100vh - 116px)}
+.pane{display:none}.pane.on{display:block}
+.card{background:rgba(8,20,32,.92);border:1px solid var(--bd2);border-radius:12px;padding:16px 18px;margin-bottom:14px;transition:border-color .2s}
+.card:hover{border-color:var(--bd3)}
+.ct{font-size:10px;letter-spacing:.2em;color:var(--tx3);font-weight:700;margin-bottom:12px;text-transform:uppercase}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.sbox{background:rgba(8,20,32,.92);border:1px solid var(--bd2);border-radius:12px;padding:14px;text-align:center;position:relative;overflow:hidden;transition:all .2s}
+.sbox::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--acc,var(--bd2))}
+.sn{font-size:30px;font-weight:800;line-height:1;margin-bottom:4px}.sl{font-size:11px;color:var(--tx2);font-weight:500}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--neon);color:#031209;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:12px;font-weight:800;font-family:var(--fnt);white-space:nowrap;transition:all .15s}
+.btn:hover{background:#00ff9d;box-shadow:0 0 20px var(--ng)}.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn-sm{padding:6px 14px;font-size:11px}.btn-xs{padding:3px 9px;font-size:10px}
+.btn-ghost{background:transparent;color:var(--tx2);border:1px solid var(--bd2);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12px;font-family:var(--fnt);white-space:nowrap;transition:all .2s}
+.btn-ghost:hover{background:var(--bg4);color:var(--tx);border-color:var(--bd3)}.btn-ghost:disabled{opacity:.35;cursor:not-allowed}
+.btn-ghost-sm{padding:4px 10px;font-size:11px}
+label{font-size:10px;color:var(--tx3);letter-spacing:.1em;display:block;margin-bottom:4px;text-transform:uppercase;font-weight:700}
+input,select,textarea{background:var(--bg3);border:1px solid var(--bd2);border-radius:8px;padding:8px 11px;color:var(--tx);font-size:12px;font-family:var(--fnt);width:100%;transition:border .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(0,217,126,.4);box-shadow:0 0 0 3px rgba(0,217,126,.07)}
+select option{background:var(--bg3)}
+.tag{display:inline-block;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:600}
+.tn{background:var(--na);color:var(--neon);border:1px solid rgba(0,217,126,.2)}
+.tb{background:var(--ba);color:var(--blue);border:1px solid rgba(74,158,255,.2)}
+.to{background:var(--oa);color:var(--ora);border:1px solid rgba(247,165,53,.2)}
+.tr{background:var(--ra);color:var(--red);border:1px solid rgba(242,109,109,.2)}
+.tg{background:rgba(255,255,255,.04);color:var(--tx2);border:1px solid var(--bd2)}
+.tp{background:var(--pa);color:var(--pur);border:1px solid rgba(167,139,250,.2)}
+.arow{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--bd);transition:all .15s}
+.arow:last-child{border-bottom:none}.arow:hover{padding-left:4px;border-radius:6px}
+.am{flex:1;min-width:0}.aco{font-weight:700;font-size:13px}.aro{font-size:12px;color:var(--blue);margin-top:1px;font-weight:500}
+.amet{display:flex;gap:5px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.aact{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.ssel{background:transparent;border:1px solid currentColor;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;font-family:var(--fnt);cursor:pointer}
+.rcard{background:rgba(8,20,32,.92);border:1px solid var(--bd2);border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:all .2s}
+.rcard:hover{border-color:var(--bd3)}.rcard.hi{border-left:3px solid var(--neon)}.rcard.mi{border-left:3px solid var(--ora)}.rcard.lo{border-left:3px solid var(--red)}
+.rinn{display:flex;gap:14px;align-items:flex-start}
+.rmain{flex:1;min-width:0}.rsid{flex-shrink:0;display:flex;flex-direction:column;gap:7px;align-items:center;width:76px}
+.rtit{font-weight:700;font-size:13px;margin-bottom:2px}.rco{font-size:12px;color:var(--blue);margin-bottom:6px;font-weight:600}
+.rdesc{font-size:12px;color:var(--tx2);line-height:1.55;margin-top:6px}
+.scan-section{margin-bottom:20px}
+.scan-section-title{font-size:11px;letter-spacing:.15em;color:var(--tx3);font-weight:700;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.scan-section-title::after{content:'';flex:1;height:1px;background:var(--bd)}
+.scan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:0}
+.scan-btn-card{background:rgba(8,20,32,.9);border:1px solid var(--bd2);border-radius:10px;padding:13px 14px;cursor:pointer;transition:all .2s;text-align:left;width:100%}
+.scan-btn-card:hover{border-color:rgba(0,217,126,.35);background:rgba(0,217,126,.05);transform:translateY(-1px)}
+.scan-btn-card:active{transform:translateY(0)}
+.sbc-ico{font-size:20px;margin-bottom:6px}
+.sbc-name{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:3px}
+.sbc-desc{font-size:10px;color:var(--tx2);line-height:1.5}
+.sbc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.import-area{background:rgba(0,217,126,.04);border:1px solid rgba(0,217,126,.2);border-radius:12px;padding:16px;margin-bottom:14px}
+.import-title{font-size:13px;font-weight:700;color:var(--neon);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.import-desc{font-size:12px;color:var(--tx2);margin-bottom:10px;line-height:1.6}
+.al{border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.6;margin-bottom:12px;display:flex;align-items:flex-start;gap:9px}
+.aw{background:var(--oa);border:1px solid rgba(247,165,53,.25);color:var(--ora)}
+.ai{background:var(--ba);border:1px solid rgba(74,158,255,.25);color:var(--blue)}
+.as{background:var(--na);border:1px solid rgba(0,217,126,.25);color:var(--neon)}
+.ae{background:var(--ra);border:1px solid rgba(242,109,109,.25);color:var(--red)}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.08);border-top-color:var(--neon);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:40px;color:var(--tx3)}
+.divhr{height:1px;background:var(--bd);margin:14px 0}
+.fps{display:flex;gap:5px;flex-wrap:wrap}
+.fp{background:transparent;border:1px solid var(--bd2);color:var(--tx2);border-radius:20px;padding:4px 13px;cursor:pointer;font-size:11px;font-family:var(--fnt);transition:all .15s;font-weight:500}
+.fp:hover{border-color:var(--bd3);color:var(--tx)}.fp.on{background:var(--na);border-color:rgba(0,217,126,.35);color:var(--neon);font-weight:700}
+.addform{background:rgba(12,28,46,.85);border:1px solid var(--bd2);border-radius:12px;padding:16px;margin-bottom:14px}
+.tbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chart-row{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.chart-lbl{font-size:10px;color:var(--tx2);width:72px;text-align:right;flex-shrink:0;font-weight:500}
+.chart-trk{flex:1;background:var(--bg4);border-radius:3px;height:20px;overflow:hidden}
+.chart-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:700;color:#fff;min-width:22px;transition:width .7s}
+.wbar-row{display:flex;gap:5px;align-items:flex-end;height:90px}
+.wbc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wbf{width:100%;background:linear-gradient(180deg,var(--neon),rgba(0,217,126,.3));border-radius:3px 3px 0 0;min-height:2px;display:flex;align-items:flex-start;justify-content:center;padding-top:2px;font-size:9px;font-weight:800;color:var(--bg)}
+.wbl{font-size:9px;color:var(--tx3);font-weight:600}
+code{background:rgba(0,217,126,.1);border:1px solid rgba(0,217,126,.2);color:var(--neon);padding:2px 7px;border-radius:4px;font-family:'Courier New',monospace;font-size:11px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hdr">
+  <div style="display:flex;align-items:center">
+    <div class="logo">NEX<span>US</span></div>
+    <div class="logo-sub">Prasanna Appasaheb Modi · MSc Product Development · Chalmers, Gothenburg</div>
+  </div>
+  <div class="hdr-r">
+    <span id="scan-ts" class="scan-ts"></span>
+    <div class="live"><div class="dot"></div>LIVE</div>
+  </div>
+</header>
+<nav class="nav">
+  <button class="nt on" onclick="showTab('dash',this)">⬡ Dashboard</button>
+  <button class="nt" onclick="showTab('track',this)">◈ Tracker</button>
+  <button class="nt" id="scan-nav-btn" onclick="showTab('scan',this)">◎ Scanner</button>
+  <button class="nt" onclick="showTab('gmail',this)">✉ Gmail <span id="gbadge" class="nbadge" style="display:none">0</span></button>
+  <button class="nt" onclick="showTab('prof',this)">◉ Profile</button>
+</nav>
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="pane-dash" class="pane on">
+  <div class="srow">
+    <div class="sbox" style="--acc:var(--tx2)"><div class="sn" id="s0">0</div><div class="sl">Tracked</div></div>
+    <div class="sbox" style="--acc:var(--blue)"><div class="sn" id="s1" style="color:var(--blue)">0</div><div class="sl">Active</div></div>
+    <div class="sbox" style="--acc:var(--ora)"><div class="sn" id="s2" style="color:var(--ora)">0</div><div class="sl">Interviews</div></div>
+    <div class="sbox" style="--acc:var(--neon)"><div class="sn" id="s3" style="color:var(--neon)">0</div><div class="sl">Offers</div></div>
+  </div>
+  <div id="qa-bar" style="display:none" class="as al">
+    <span>🔍</span>
+    <div id="qa-info" style="flex:1;font-size:12px"></div>
+    <button class="btn btn-sm" onclick="showTab('scan',document.getElementById('scan-nav-btn'))">View results</button>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <div class="card"><div class="ct">Pipeline</div><div id="pipe-chart"><div class="empty" style="padding:12px;font-size:12px">Add applications to see</div></div></div>
+    <div class="card"><div class="ct">This week</div><div id="week-chart"><div class="empty" style="padding:12px;font-size:12px">No activity yet</div></div></div>
+  </div>
+  <div id="top3" style="display:none" class="card">
+    <div class="ct">🔥 Top scan matches</div>
+    <div id="top3-inner"></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="ct" style="margin:0">⚡ Daily AI assessment</div>
+      <button class="btn btn-sm" id="assess-btn" onclick="runAssess()">Run assessment</button>
+    </div>
+    <div id="assess-area"><div class="empty" style="font-size:12px">Click "Run assessment" for your personalised daily briefing, action plan and market insights. Works inside Claude.ai chat.</div></div>
+  </div>
+</div>
+
+<!-- TRACKER -->
+<div id="pane-track" class="pane">
+  <div class="tbar">
+    <div class="fps">
+      <button class="fp on" onclick="setFilt('all',this)">All</button>
+      <button class="fp" onclick="setFilt('internship',this)">Internship</button>
+      <button class="fp" onclick="setFilt('thesis',this)">Thesis</button>
+      <button class="fp" onclick="setFilt('job',this)">Full-time</button>
+    </div>
+    <div style="display:flex;gap:7px">
+      <select id="sortsel" onchange="renderTrack()" style="width:auto;font-size:11px;padding:4px 8px">
+        <option value="date">Recent first</option><option value="score">Match score</option>
+        <option value="company">Company A–Z</option><option value="deadline">Deadline</option>
+      </select>
+      <button class="btn btn-sm" onclick="toggleAF()">+ Add</button>
+    </div>
+  </div>
+  <div id="addform" style="display:none" class="addform">
+    <div style="font-weight:700;font-size:13px;color:var(--neon);margin-bottom:12px">NEW APPLICATION</div>
+    <div class="g3" style="margin-bottom:10px">
+      <div><label>Company *</label><input id="fc" placeholder="e.g. Volvo Cars"></div>
+      <div><label>Role *</label><input id="fr" placeholder="e.g. Product dev. intern"></div>
+      <div><label>Location</label><input id="fl" value="Gothenburg, Sweden"></div>
+    </div>
+    <div class="g3" style="margin-bottom:10px">
+      <div><label>Type</label><select id="ft"><option value="internship">Internship</option><option value="thesis">Thesis</option><option value="job">Full-time</option></select></div>
+      <div><label>Status</label><select id="fst"><option value="saved">Saved</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="assessment">Assessment</option><option value="offer">Offer</option><option value="rejected">Rejected</option></select></div>
+      <div><label>Deadline</label><input type="date" id="fdl"></div>
+    </div>
+    <div class="g2" style="margin-bottom:12px">
+      <div><label>URL</label><input id="fu" placeholder="https://..."></div>
+      <div><label>Notes</label><input id="fn" placeholder="Any notes..."></div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <button class="btn" onclick="addApp()">Save</button>
+      <button class="btn-ghost" onclick="toggleAF()">Cancel</button>
+    </div>
+  </div>
+  <div id="tlist"></div>
+</div>
+
+<!-- SCANNER -->
+<div id="pane-scan" class="pane">
+
+  <div class="as al" style="margin-bottom:16px">
+    <span>✓</span>
+    <div>
+      <strong>How the scanner works:</strong> Click any scan button → Claude searches that source in real time → results appear in the chat above → click <strong>"← Import results"</strong> below → paste Claude's response → jobs are imported here automatically.<br>
+      <span style="color:var(--neon)">This works 100% of the time. No broken APIs. No guessing.</span>
+    </div>
+  </div>
+
+  <!-- SWEDEN -->
+  <div class="scan-section">
+    <div class="scan-section-title">🇸🇪 Sweden — Priority 1</div>
+    <div class="scan-grid">
+      <button class="scan-btn-card" onclick="doScan('se-linkedin')">
+        <div class="sbc-ico">💼</div><div class="sbc-name">LinkedIn Sweden</div>
+        <div class="sbc-desc">All engineering internship & thesis roles posted this week</div>
+        <div class="sbc-tags"><span class="tag tb">LinkedIn</span><span class="tag tn">Live search</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-arbetsf')">
+        <div class="sbc-ico">🇸🇪</div><div class="sbc-name">Arbetsförmedlingen</div>
+        <div class="sbc-desc">Swedish national job board — all engineering praktik & exjobb</div>
+        <div class="sbc-tags"><span class="tag tb">Swedish board</span><span class="tag tg">Swedish + English</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-jobboards')">
+        <div class="sbc-ico">📋</div><div class="sbc-name">Jobbsafari + Karriär.nu</div>
+        <div class="sbc-desc">Swedish aggregators — maskiningenjör, konstruktör, deltid</div>
+        <div class="sbc-tags"><span class="tag tb">Multiple boards</span><span class="tag tg">Swedish</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-chalmers')">
+        <div class="sbc-ico">🏫</div><div class="sbc-name">Chalmers Career Portal</div>
+        <div class="sbc-desc">Thesis projects & deltid roles for Chalmers students 2025-2026</div>
+        <div class="sbc-tags"><span class="tag tp">Chalmers only</span><span class="tag tn">Thesis priority</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-companies')">
+        <div class="sbc-ico">🏭</div><div class="sbc-name">Swedish Company Careers</div>
+        <div class="sbc-desc">Volvo, SKF, Scania, ABB, Sandvik, Atlas Copco, Ericsson, AstraZeneca, Saab, Northvolt, Alfa Laval</div>
+        <div class="sbc-tags"><span class="tag tn">11 companies</span><span class="tag tb">Direct careers</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-consultancies')">
+        <div class="sbc-ico">🤝</div><div class="sbc-name">Swedish Consultancies</div>
+        <div class="sbc-desc">AFRY, Sweco, Combitech, Knightec, ALTEN, Adecco/Akkodis, Prevas, Etteplan, Semcon, HiQ, Ramboll, WSP</div>
+        <div class="sbc-tags"><span class="tag tn">12 firms</span><span class="tag tb">Direct careers</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-thesis')">
+        <div class="sbc-ico">🎓</div><div class="sbc-name">Thesis & Exjobb — Sweden</div>
+        <div class="sbc-desc">Master thesis, examensarbete, exjobb across all Swedish employers</div>
+        <div class="sbc-tags"><span class="tag tp">Thesis only</span><span class="tag tn">2025-2026</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('se-indeed')">
+        <div class="sbc-ico">🔍</div><div class="sbc-name">Indeed Sweden</div>
+        <div class="sbc-desc">indeed.se — all engineering intern & working student listings</div>
+        <div class="sbc-tags"><span class="tag tb">Indeed SE</span><span class="tag tn">Live</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- GERMANY -->
+  <div class="scan-section">
+    <div class="scan-section-title">🇩🇪 Germany — Priority 2</div>
+    <div class="scan-grid">
+      <button class="scan-btn-card" onclick="doScan('de-linkedin')">
+        <div class="sbc-ico">💼</div><div class="sbc-name">LinkedIn Germany</div>
+        <div class="sbc-desc">Werkstudent, Praktikum, Masterarbeit — Maschinenbau, Produktentwicklung</div>
+        <div class="sbc-tags"><span class="tag tb">LinkedIn DE</span><span class="tag tg">German + English</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('de-stepstone')">
+        <div class="sbc-ico">🌍</div><div class="sbc-name">StepStone Germany</div>
+        <div class="sbc-desc">stepstone.de — major German job board, engineering student roles</div>
+        <div class="sbc-tags"><span class="tag tb">StepStone DE</span><span class="tag tg">German</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('de-companies')">
+        <div class="sbc-ico">🏭</div><div class="sbc-name">German Companies</div>
+        <div class="sbc-desc">Siemens, Bosch, BMW, ZF, Continental, Airbus, Parker Hannifin Germany</div>
+        <div class="sbc-tags"><span class="tag tn">7 companies</span><span class="tag tb">Direct careers</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- OTHER EU -->
+  <div class="scan-section">
+    <div class="scan-section-title">🌍 Other EU Countries — Priority 3</div>
+    <div class="scan-grid">
+      <button class="scan-btn-card" onclick="doScan('nl')">
+        <div class="sbc-ico">🇳🇱</div><div class="sbc-name">Netherlands</div>
+        <div class="sbc-desc">ASML, Philips, Shell, LinkedIn NL — mechanical/product engineering intern</div>
+        <div class="sbc-tags"><span class="tag tb">LinkedIn NL</span><span class="tag tn">ASML priority</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('dk-no')">
+        <div class="sbc-ico">🇩🇰</div><div class="sbc-name">Denmark + Norway</div>
+        <div class="sbc-desc">Vestas, Grundfos, Ramboll DK, Equinor — mechanical engineering roles</div>
+        <div class="sbc-tags"><span class="tag tb">LinkedIn + careers</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('eu-wide')">
+        <div class="sbc-ico">🇪🇺</div><div class="sbc-name">EU-wide — All boards</div>
+        <div class="sbc-desc">LinkedIn Europe, Glassdoor, EuroJobSites, IAESTE — broad EU search</div>
+        <div class="sbc-tags"><span class="tag tb">Multi-board</span><span class="tag tn">All EU</span></div>
+      </button>
+      <button class="scan-btn-card" onclick="doScan('eu-aerospace')">
+        <div class="sbc-ico">✈️</div><div class="sbc-name">EU Aerospace & Defence</div>
+        <div class="sbc-desc">Airbus, GKN Aerospace, MBDA, Safran, Meggitt — your aerospace background</div>
+        <div class="sbc-tags"><span class="tag tp">Aerospace match</span><span class="tag tn">High relevance</span></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- IMPORT -->
+  <div class="import-area">
+    <div class="import-title">← Import results from Claude</div>
+    <div class="import-desc">After clicking a scan button above, Claude searches and responds in the chat with job listings in JSON format. Paste Claude's entire response here and click Import — jobs appear in the results panel below automatically.</div>
+    <textarea id="import-text" style="height:100px;resize:vertical;font-size:11px;font-family:'Courier New',monospace;margin-bottom:8px" placeholder='Paste Claude\'s full response here — it will contain a JSON code block like:
+[{"title":"Mechanical Engineer Intern","company":"Volvo Cars",...}]'></textarea>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="btn" onclick="importResults()">↓ Parse & import jobs</button>
+      <button class="btn-ghost btn-ghost-sm" onclick="clearResults()">Clear results</button>
+      <span id="import-status" style="font-size:12px;color:var(--tx3)"></span>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-toolbar" style="display:none;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div id="results-count" style="font-size:12px;color:var(--tx2)"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <select id="r-type" onchange="renderResults()" style="width:auto;font-size:11px;padding:4px 8px">
+          <option value="all">All types</option><option value="internship">Internship</option>
+          <option value="thesis">Thesis</option><option value="job">Job</option>
+        </select>
+        <select id="r-country" onchange="renderResults()" style="width:auto;font-size:11px;padding:4px 8px">
+          <option value="all">All countries</option><option value="se">Sweden</option>
+          <option value="de">Germany</option><option value="nl">Netherlands</option><option value="eu">Other EU</option>
+        </select>
+        <select id="r-min" onchange="renderResults()" style="width:auto;font-size:11px;padding:4px 8px">
+          <option value="0">All scores</option><option value="50">50%+</option>
+          <option value="70">70%+</option><option value="85">85%+</option>
+        </select>
+        <select id="r-sort" onchange="renderResults()" style="width:auto;font-size:11px;padding:4px 8px">
+          <option value="score">Best match</option><option value="company">Company A–Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div id="results-area"><div class="empty">Results appear here after importing Claude's response above.</div></div>
+</div>
+
+<!-- GMAIL -->
+<div id="pane-gmail" class="pane">
+  <div class="as al" style="margin-bottom:14px"><span>✓</span><span>Gmail scanning is completely free — uses Claude in this chat. Works 100% every time. Results appear in the chat above.</span></div>
+  <div class="g2" style="margin-bottom:14px">
+    <button style="background:var(--ba);color:var(--blue);border:1px solid rgba(74,158,255,.25);border-radius:10px;padding:14px 16px;cursor:pointer;font-size:12px;font-family:var(--fnt);text-align:left;width:100%;transition:all .15s" onclick="gmailFull()">
+      <div style="font-size:14px;font-weight:700;margin-bottom:5px">📧 Full inbox scan ↗</div>
+      <div style="font-size:11px;line-height:1.6">All application emails last 120 days · Confirmations, rejections, interviews · English, Swedish (tack för din ansökan), German (Ihre Bewerbung)</div>
+    </button>
+    <button style="background:var(--oa);color:var(--ora);border:1px solid rgba(247,165,53,.25);border-radius:10px;padding:14px 16px;cursor:pointer;font-size:12px;font-family:var(--fnt);text-align:left;width:100%;transition:all .15s" onclick="gmailUrgent()">
+      <div style="font-size:14px;font-weight:700;margin-bottom:5px">⚡ Urgent only ↗</div>
+      <div style="font-size:11px;line-height:1.6">Interview invites · Offers · Deadlines · Anything needing action TODAY</div>
+    </button>
+  </div>
+  <div class="divhr"></div>
+  <div style="font-size:13px;font-weight:600;margin-bottom:10px">Log email results into your tracker</div>
+  <div class="addform">
+    <div class="g3" style="margin-bottom:8px">
+      <div><label>Company</label><input id="gco" placeholder="e.g. Honeywell"></div>
+      <div><label>Role</label><input id="gro" placeholder="e.g. Mfg Eng Intern"></div>
+      <div><label>Status</label><select id="gst"><option value="applied">Applied</option><option value="interview">Interview</option><option value="rejected">Rejected</option><option value="assessment">Assessment</option><option value="offer">Offer</option><option value="saved">Lead</option></select></div>
+    </div>
+    <div class="g2" style="margin-bottom:8px">
+      <div><label>Date</label><input type="date" id="gdt"></div>
+      <div><label>Notes</label><input id="gnotes" placeholder="Key info from email..."></div>
+    </div>
+    <button class="btn btn-sm" onclick="addFromGmail()">+ Add to tracker</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="pane-prof" class="pane">
+  <div class="card">
+    <div class="ct">Personal details</div>
+    <div class="g2" style="margin-bottom:10px">
+      <div><label>Full name</label><input id="pn"></div>
+      <div><label>Email</label><input id="pe"></div>
+      <div style="grid-column:1/-1"><label>LinkedIn URL</label><input id="pli"></div>
+      <div><label>Key skills</label><input id="psk"></div>
+      <div><label>Target roles</label><input id="pro"></div>
+      <div><label>Languages</label><input id="pla"></div>
+      <div><label>Preferred locations</label><input id="ploc"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Resume / CV — used for match scoring</div>
+    <textarea id="pres" style="height:220px;resize:vertical;line-height:1.6;font-size:12px"></textarea>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="btn" onclick="saveProf()">Save profile</button>
+    <span id="psaved" style="display:none;font-size:12px;color:var(--neon);align-self:center;font-weight:600">✓ Saved</span>
+  </div>
+  <div class="ai al"><span>ℹ️</span><span>NEXUS uses Claude in this chat for all scanning and Gmail — completely free, no API key needed. Your data is stored locally in this browser.</span></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ─── STORAGE ──────────────────────────────────────────────
+const ST={
+  get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){}},
+};
+const SK={A:'nx10_apps',P:'nx10_prof',SC:'nx10_scan'};
+
+// ─── DEFAULTS ─────────────────────────────────────────────
+const DEF={
+  name:'Prasanna Appasaheb Modi',email:'modipr@student.chalmers.se',
+  linkedin:'https://linkedin.com/in/prasannna-modi/',
+  skills:'SolidWorks, CATIA V5, Fusion 360, Creo, ANSYS Workbench FEA, GD&T, DFMEA, DFM, Additive Manufacturing AM/ALM, BOM, Sheet metal, Material selection, Physical testing, PLM, Prototyping',
+  roles:'Mechanical Engineering Intern, Product Development Intern, Design Engineer Working Student deltid, Master Thesis Mechanical/Product/Systems Engineering',
+  langs:'English (Fluent), Hindi (Native), Kannada (Native), German (A1)',
+  locs:'Gothenburg Sweden, Stockholm Sweden, Germany, Netherlands, Denmark, Europe',
+  resume:'MSc Product Development, Chalmers University Gothenburg (2025-2027). TCS/Parker Meggitt aerospace valve components (SolidWorks, AM/ALM, DFMEA). DRDO radar components (GD&T, DFM, FEA, sheet metal). Volvo Cars product development project (ongoing). Skills: SolidWorks CATIA V5 Fusion 360 Creo ANSYS FEA GD&T DFMEA DFM BOM AM/ALM. Languages: English fluent, German A1.'
+};
+
+// ─── SCAN PROMPTS (tell Claude exactly what to search and how to format output) ─
+const SCAN_PROMPTS = {
+  'se-linkedin': `NEXUS SCAN — Sweden LinkedIn:
+Search LinkedIn Jobs RIGHT NOW for Prasanna Modi (MSc Product Development Chalmers Gothenburg 2025-2027, SolidWorks CATIA FEA GD&T AM/ALM, TCS Parker Meggitt aerospace + DRDO radar background).
+
+Search LinkedIn Jobs (linkedin.com/jobs) for ALL of these role types in Sweden:
+- English: mechanical engineer OR design engineer OR product development engineer OR CAD engineer OR FEA engineer OR manufacturing engineer OR process engineer OR systems engineer OR industrial engineer OR graduate engineer OR aerospace engineer OR automotive engineer OR test engineer OR NPI engineer
+- Swedish: konstruktör OR maskiningenjör OR produktutvecklare OR beräkningsingenjör OR simuleringsingenjör
+- Type filter: internship OR "working student" OR deltid OR thesis OR exjobb
+
+Find listings posted in the last 30 days. Include ALL Swedish cities (Gothenburg, Stockholm, Malmö, Lund, Linköping).
+
+Return ONLY a JSON array in a code block — no other text before or after:
+\`\`\`json
+[{"title":"exact job title","company":"company name","location":"city, Sweden","url":"full LinkedIn job URL","type":"internship|thesis|job","description":"2-3 sentences describing role requirements","posted":"date if visible","source":"LinkedIn Sweden"}]
+\`\`\`
+Find 10-15 real currently open listings.`,
+
+  'se-arbetsf': `NEXUS SCAN — Arbetsförmedlingen (Swedish National Job Board):
+Search arbetsformedlingen.se and platsbanken.se RIGHT NOW for Prasanna Modi.
+
+Search Swedish terms: maskiningenjör, konstruktör, produktutvecklare, beräkningsingenjör, produktionsingenjör, processingenjör, CAD-ingenjör, simuleringsingenjör, fordonsningenjör, flygteknikingenjör, provningsingenjör
+Also search English: mechanical engineer, design engineer, product development, CAD engineer, FEA engineer
+
+Filter: praktik OR exjobb OR deltid OR trainee OR student (internship type roles)
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"English title (original Swedish in description)","company":"company","location":"city, Sweden","url":"direct URL","type":"internship|thesis|job","description":"2-3 sentences in English — translate from Swedish","posted":"date","source":"Arbetsförmedlingen"}]
+\`\`\`
+Find 8-12 real listings. Translate Swedish titles to English in the title field.`,
+
+  'se-jobboards': `NEXUS SCAN — Swedish Job Boards (Jobbsafari + Karriär.nu + Monster SE):
+Search ALL of these simultaneously for Prasanna Modi:
+1. jobbsafari.se
+2. karriar.nu  
+3. monster.se
+4. student.se
+
+Search terms: maskiningenjör, konstruktör, produktutvecklare, beräkningsingenjör, CAD-ingenjör, mekatroniker, industriingenjör + praktik, exjobb, deltid, trainee, sommarjobb
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"English title","company":"company","location":"city, Sweden","url":"URL","type":"internship|thesis|job","description":"English description","posted":"date","source":"board name e.g. Jobbsafari"}]
+\`\`\`
+Find 8-12 real current listings across these boards.`,
+
+  'se-chalmers': `NEXUS SCAN — Chalmers Career Portal:
+Search chalmers.se career portal, student job board, and thesis database for Prasanna Modi (MSc Product Development student 2025-2027).
+
+Search for:
+1. Master thesis (examensarbete) projects in mechanical engineering, product development, CAD, FEA, additive manufacturing, design engineering
+2. Working student (deltid) positions for Chalmers students
+3. Industry collaboration projects
+4. Student project positions
+
+Also search: chalmersindustriteknik.se, ctek.se, and any Chalmers-affiliated career portals.
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"project/role title","company":"company or department","location":"Gothenburg, Sweden","url":"URL if available","type":"thesis|internship|job","description":"2-3 sentences about the project/role","posted":"date","source":"Chalmers Career Portal"}]
+\`\`\`
+Find 6-10 real current openings.`,
+
+  'se-companies': `NEXUS SCAN — Swedish Company Career Pages (Direct):
+Search the official career pages of ALL these Swedish companies RIGHT NOW for Prasanna Modi (mechanical/product engineering intern, deltid, or master thesis):
+
+1. volvocars.com/careers — Gothenburg, product development, mechanical
+2. volvogroup.com/careers — heavy vehicles, mechanical engineering
+3. skf.com/careers — bearings, mechanical, product development
+4. scania.com/careers — vehicles, mechanical engineering
+5. new.abb.com/careers — electrification, mechanical
+6. home.sandvik/careers — materials, mechanical engineering
+7. atlascopcogroup.com/careers — compressed air, mechanical
+8. ericsson.com/careers — hardware, mechanical design
+9. astrazeneca.com/careers — manufacturing, equipment engineering
+10. saab.com/careers — defence, aerospace, mechanical
+11. northvolt.com/careers — battery, mechanical engineering
+12. alfalaval.com/careers — heat transfer, mechanical
+
+For each company, find open internship, working student (deltid), or master thesis roles in mechanical/product engineering.
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"role title","company":"company name","location":"city, Sweden","url":"direct job URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"Company Careers"}]
+\`\`\`
+Find ALL currently open relevant roles — 10-20 listings.`,
+
+  'se-consultancies': `NEXUS SCAN — Swedish Engineering Consultancy Career Pages:
+Search the career pages of ALL these Swedish engineering consultancies for Prasanna Modi (mechanical/product engineering intern, working student deltid, or thesis):
+
+1. afry.com/careers — major engineering consultancy, mechanical/product
+2. sweco.se/karriar — engineering consultancy
+3. combitech.se/karriar — Saab subsidiary tech consultancy
+4. knightec.se/careers — product development consultancy
+5. alten.se — French-Swedish tech/engineering staffing
+6. adecco.se + akkodis.com — engineering staffing (Akkodis = Adecco tech brand)
+7. prevas.se/karriar — product development, embedded
+8. etteplan.com/careers — engineering services
+9. semcon.com/careers — product development consultancy
+10. hiq.se — tech consultancy
+11. ramboll.com/careers — engineering consultancy
+12. wsp.com/careers — engineering consultancy
+13. norconsult.com/careers — Nordic consultancy
+14. capgemini.com/careers — engineering division
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"role title","company":"consultancy name","location":"city, Sweden","url":"direct job URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"Consultancy Careers"}]
+\`\`\`
+Find ALL currently open relevant roles — 10-15 listings.`,
+
+  'se-thesis': `NEXUS SCAN — Master Thesis & Exjobb Sweden (All Sources):
+Search ALL sources for master thesis projects (examensarbete/exjobb) for Prasanna Modi (MSc Product Development, Chalmers 2025-2027, SolidWorks CATIA FEA AM/ALM Volvo Cars project ongoing):
+
+Search these simultaneously:
+1. LinkedIn Jobs Sweden: "master thesis" OR "examensarbete" OR "exjobb" OR "degree project" OR "degree thesis"
+2. chalmers.se thesis portal
+3. All Swedish company career pages (Volvo, SKF, AFRY, Sandvik, ABB, Scania, Atlas Copco)
+4. Arbetsförmedlingen/platsbanken: exjobb, examensarbete
+5. industridoktorand.se or similar thesis databases
+
+Topics relevant to Prasanna: mechanical design, product development, FEA/simulation, additive manufacturing, CAD optimization, DFM, DFMEA, automotive engineering, aerospace structures, materials engineering
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"thesis project title","company":"company/university","location":"city, Sweden","url":"URL","type":"thesis","description":"2-3 sentences about the thesis topic and requirements","posted":"date","source":"source name"}]
+\`\`\`
+Find 10-15 real open thesis projects.`,
+
+  'se-indeed': `NEXUS SCAN — Indeed Sweden:
+Search indeed.se RIGHT NOW for Prasanna Modi (MSc Product Development Chalmers, SolidWorks CATIA FEA GD&T AM/ALM).
+
+Search these terms on indeed.se:
+- "mechanical engineer" internship Sweden
+- "design engineer" intern Sweden
+- "product development" intern Sweden
+- "CAD engineer" Sweden
+- maskiningenjör praktik
+- konstruktör deltid
+- produktutvecklare student
+- mechanical engineering thesis Sweden
+
+Filter: posted last 30 days, internship/student/thesis category.
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"job title","company":"company","location":"city, Sweden","url":"indeed.se URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"Indeed Sweden"}]
+\`\`\`
+Find 8-12 real current listings.`,
+
+  'de-linkedin': `NEXUS SCAN — Germany LinkedIn (Deutsch + English):
+Search LinkedIn Jobs Germany RIGHT NOW for Prasanna Modi (mechanical/product engineering student, English fluent, German A1).
+
+Search LinkedIn Germany for:
+- German: Werkstudent Maschinenbau, Praktikum Maschinenbau, Praktikant Maschinenbau, Konstrukteur, Entwicklungsingenieur, Produktentwickler, Berechnungsingenieur, Simulationsingenieur, CAE-Ingenieur, Masterarbeit Maschinenbau, Abschlussarbeit Maschinenbau
+- English: mechanical engineer intern, design engineer intern, product development intern, CAD engineer, FEA engineer, working student mechanical
+- Locations: Munich, Stuttgart, Hamburg, Berlin, Frankfurt, Nuremberg, Cologne, Wolfsburg
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"English title (German original in description)","company":"company","location":"city, Germany","url":"LinkedIn URL","type":"internship|thesis|job","description":"English description — translate from German","posted":"date","source":"LinkedIn Germany"}]
+\`\`\`
+Find 8-12 real listings.`,
+
+  'de-stepstone': `NEXUS SCAN — StepStone Germany + Indeed Germany:
+Search stepstone.de AND indeed.de RIGHT NOW for Prasanna Modi (MSc Product Development, SolidWorks CATIA FEA).
+
+StepStone.de search: Werkstudent Maschinenbau, Praktikum Maschinenbau, Praktikant Konstrukteur, Masterarbeit Produktentwicklung, CAE Ingenieur Student
+Indeed.de search: Werkstudent Maschinenbau, Praktikant Maschinenbau, mechanical engineer intern Germany
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"English title","company":"company","location":"city, Germany","url":"URL","type":"internship|thesis|job","description":"English description","posted":"date","source":"StepStone or Indeed DE"}]
+\`\`\`
+Find 8-12 real listings. Translate German to English.`,
+
+  'de-companies': `NEXUS SCAN — German Company Career Pages:
+Search career pages of ALL these German companies for Prasanna Modi (mechanical/product engineering Werkstudent/Praktikant/Masterarbeit):
+
+1. siemens.com/careers — Germany, Werkstudent/Praktikum Maschinenbau
+2. bosch.com/careers — Werkstudent Maschinenbau, Stuttgart/Gerlingen area
+3. bmwgroup.com/careers — Praktikum/Werkstudent Maschinenbau Munich
+4. zf.com/careers — Friedrichshafen/Germany, Maschinenbau
+5. continental.com/careers — Germany, Maschinenbau Praktikum
+6. airbus.com/en/careers — Germany (Hamburg/Munich), aerospace structures
+7. parkerhannifin.com/careers — Germany, mechanical engineering
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"English title","company":"company","location":"city, Germany","url":"career page URL","type":"internship|thesis|job","description":"English description","posted":"date","source":"Company Careers Germany"}]
+\`\`\`
+Find ALL open relevant roles — 8-15 listings.`,
+
+  'nl': `NEXUS SCAN — Netherlands:
+Search for Prasanna Modi (mechanical/product engineering intern/thesis) in the Netherlands:
+
+1. asml.com/en/careers — Eindhoven, mechanical engineering intern/thesis (HIGH PRIORITY — precision mechanics match)
+2. philips.com/careers — medical devices, mechanical engineering
+3. linkedin.com/jobs Netherlands — mechanical engineer intern, product development intern
+4. glassdoor.nl — mechanical engineering intern Netherlands
+5. indeed.nl — werktuigbouwkunde stage, mechanical engineer intern
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"job title","company":"company","location":"city, Netherlands","url":"URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"source name"}]
+\`\`\`
+Find 8-12 real listings. ASML is especially important.`,
+
+  'dk-no': `NEXUS SCAN — Denmark + Norway:
+Search for Prasanna Modi (mechanical/product engineering intern/thesis) in Denmark and Norway:
+
+Denmark:
+1. vestas.com/careers — wind turbines, mechanical engineering (Aarhus/Copenhagen)
+2. grundfos.com/careers — pumps, mechanical engineering
+3. ramboll.com/careers — Denmark
+4. linkedin.com/jobs Denmark — mechanical engineer intern
+
+Norway:
+1. equinor.com/careers — energy, mechanical engineering
+2. linkedin.com/jobs Norway — mechanical engineer intern
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"job title","company":"company","location":"city, country","url":"URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"source name"}]
+\`\`\`
+Find 6-10 real listings.`,
+
+  'eu-wide': `NEXUS SCAN — EU-wide (All Boards):
+Search broadly across Europe for Prasanna Modi (mechanical/product engineering intern/thesis):
+
+1. LinkedIn Jobs — Europe: mechanical engineer intern OR product development intern OR design engineer intern
+2. Glassdoor — mechanical engineer intern Europe
+3. eurojobs.com — mechanical engineering internship Europe
+4. engineer-jobs.eu — mechanical engineering student Europe
+5. IAESTE.org — engineering internship placements Europe (for Chalmers students)
+6. euraxess.ec.europa.eu — engineering research positions EU
+
+Countries: Sweden, Germany, Netherlands, Denmark, Finland, Austria, Switzerland, Belgium, France (English-friendly companies)
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"job title","company":"company","location":"city, country","url":"URL","type":"internship|thesis|job","description":"2-3 sentences","posted":"date","source":"board/company name"}]
+\`\`\`
+Find 10-15 real listings.`,
+
+  'eu-aerospace': `NEXUS SCAN — EU Aerospace & Defence:
+Search for Prasanna Modi (aerospace/mechanical engineer, TCS Parker Meggitt aerospace valve experience, DRDO radar components) across EU aerospace companies:
+
+1. airbus.com/en/careers — Hamburg Germany, Bristol/UK, Toulouse France — structures, mechanical engineering
+2. gknaerospace.com/careers — Sweden (Trollhättan!), UK, Germany — aerospace structures, mechanical
+3. meggitt.com/careers — UK/EU — aerospace components (Prasanna's direct TCS client!)
+4. parkerhannifin.com/careers — EU — aerospace division
+5. saab.com/careers Sweden — defence, aerospace
+6. mbda-systems.com/careers — EU defence
+7. safran-group.com — France, EU — aerospace mechanical
+8. rolls-royce.com/careers — EU — aero engines mechanical
+
+Priority: GKN Aerospace Trollhättan (Sweden!), Saab Sweden, Meggitt EU, Parker EU
+
+Return ONLY a JSON array in a code block:
+\`\`\`json
+[{"title":"job title","company":"company","location":"city, country","url":"URL","type":"internship|thesis|job","description":"2-3 sentences — note why it matches Prasanna's aerospace background","posted":"date","source":"Company Careers"}]
+\`\`\`
+Find 8-12 real listings. Note aerospace background is a strong match.`
+};
+
+// ─── STATE ────────────────────────────────────────────────
+let apps=[], prof={...DEF}, scanRes=[], lastScan=null;
+let cFilt='all';
+const SCFG={saved:{l:'Saved',c:'#5a8ba8'},applied:{l:'Applied',c:'#4a9eff'},interview:{l:'Interview',c:'#f7a535'},assessment:{l:'Assessment',c:'#a78bfa'},offer:{l:'Offer',c:'#00d97e'},rejected:{l:'Rejected',c:'#f26d6d'}};
+const TCFG={thesis:{i:'🎓',l:'Thesis'},internship:{i:'💼',l:'Internship'},job:{i:'🏢',l:'Full-time'}};
+
+// ─── INIT ─────────────────────────────────────────────────
+function init(){
+  try{const a=ST.get(SK.A);if(a)apps=JSON.parse(a);}catch(e){}
+  try{const p=ST.get(SK.P);if(p)prof={...DEF,...JSON.parse(p)};}catch(e){}
+  try{const s=ST.get(SK.SC);if(s){const d=JSON.parse(s);scanRes=d.r||[];lastScan=d.t||null;}}catch(e){}
+  fillProf();renderTrack();renderDash();
+  if(scanRes.length){renderResults();showTop3();document.getElementById('results-toolbar').style.display='block';}
+  if(lastScan)document.getElementById('scan-ts').textContent='Scanned '+ago(lastScan);
+}
+
+function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<2)return'just now';if(m<60)return m+'m ago';const h=Math.floor(m/60);if(h<24)return h+'h ago';return Math.floor(h/24)+'d ago';}
+function sA(){ST.set(SK.A,JSON.stringify(apps));}
+function sSC(){ST.set(SK.SC,JSON.stringify({r:scanRes,t:lastScan}));}
+
+// ─── TABS ─────────────────────────────────────────────────
+function showTab(n,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nt').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pane-'+n).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ─── SCANNER ─────────────────────────────────────────────
+function doScan(id){
+  const prompt=SCAN_PROMPTS[id];
+  if(!prompt){alert('Scan profile not found.');return;}
+  if(typeof sendPrompt==='function'){
+    sendPrompt(prompt);
+  } else {
+    // Standalone mode — copy prompt to clipboard
+    navigator.clipboard.writeText(prompt).catch(()=>{});
+    alert('NEXUS is running as a standalone file.\n\nTo scan:\n1. Open Claude.ai in a new tab (claude.ai)\n2. Start a new chat\n3. The search prompt has been copied to your clipboard\n4. Paste it into Claude and hit send\n5. Copy Claude\'s JSON response\n6. Come back here and paste it in the Import box below');
+  }
+  // Scroll import area into view
+  setTimeout(()=>{
+    const el=document.querySelector('.import-area');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },500);
+}
+
+// ─── IMPORT FROM CLAUDE RESPONSE ──────────────────────────
+function importResults(){
+  const text=document.getElementById('import-text').value.trim();
+  const st=document.getElementById('import-status');
+  if(!text){st.style.color='var(--red)';st.textContent='Paste Claude\'s response first.';return;}
+  const jobs=parseClaudeResponse(text);
+  if(!jobs.length){
+    st.style.color='var(--red)';
+    st.textContent='Could not find JSON in the pasted text. Make sure to paste Claude\'s full response including the ``` code block.';
+    return;
+  }
+  // Deduplicate
+  const existing=new Set(scanRes.map(r=>(r.title+r.company).toLowerCase().replace(/\s+/g,'')));
+  const newJobs=jobs.filter(j=>{
+    const k=(j.title+j.company).toLowerCase().replace(/\s+/g,'');
+    if(existing.has(k))return false;existing.add(k);return true;
+  });
+  const scored=newJobs.map(j=>({...j,score:localScore(j.title||'',j.description||'',j.location||'',j.type||'internship')}));
+  scanRes.push(...scored);
+  lastScan=Date.now();sSC();
+  document.getElementById('scan-ts').textContent='Scanned just now';
+  document.getElementById('import-text').value='';
+  document.getElementById('results-toolbar').style.display='block';
+  renderResults();renderDash();showTop3();
+  st.style.color='var(--neon)';
+  st.textContent=`✓ Imported ${scored.length} new listings! (${jobs.length-scored.length} duplicates skipped)`;
+  setTimeout(()=>{st.textContent='';},4000);
+  // Scroll to results
+  document.getElementById('results-area').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function parseClaudeResponse(text){
+  // Strategy 1: find ```json ... ``` block
+  const codeBlock=text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+  if(codeBlock){
+    try{
+      const arr=JSON.parse(codeBlock[1]);
+      if(Array.isArray(arr)&&arr.length>0)return arr.filter(j=>j&&j.title);
+    }catch(e){}
+  }
+  // Strategy 2: find [ ... ] array
+  const arrMatch=text.match(/\[[\s\S]*?\]/);
+  if(arrMatch){
+    try{
+      const arr=JSON.parse(arrMatch[0]);
+      if(Array.isArray(arr)&&arr.length>0)return arr.filter(j=>j&&j.title);
+    }catch(e){}
+    // Try with trailing comma fix
+    try{
+      const fixed=arrMatch[0].replace(/,(\s*[}\]])/g,'$1');
+      const arr=JSON.parse(fixed);
+      if(Array.isArray(arr)&&arr.length>0)return arr.filter(j=>j&&j.title);
+    }catch(e){}
+  }
+  // Strategy 3: try parsing entire text as JSON
+  try{
+    const clean=text.trim().replace(/^[^[{]*/,'').replace(/[^}\]]*$/,'');
+    const arr=JSON.parse(clean);
+    if(Array.isArray(arr))return arr.filter(j=>j&&j.title);
+  }catch(e){}
+  return[];
+}
+
+function clearResults(){
+  if(!confirm('Clear all scan results?'))return;
+  scanRes=[];sSC();
+  document.getElementById('results-toolbar').style.display='none';
+  document.getElementById('results-area').innerHTML='<div class="empty">Results cleared. Run a scan to get new results.</div>';
+  document.getElementById('top3').style.display='none';
+  renderDash();
+}
+
+// ─── LOCAL SCORING ────────────────────────────────────────
+function localScore(title,desc,loc,type){
+  let s=0;
+  const t=(title+' '+desc).toLowerCase(),l=(loc||'').toLowerCase();
+  if(type==='internship')s+=25;else if(type==='thesis')s+=22;else s+=8;
+  if(/gothenburg|göteborg/.test(l))s+=25;
+  else if(/sweden|sverige|stockholm|malmö|lund|linköping/.test(l))s+=20;
+  else if(/germany|deutsch|münchen|berlin|hamburg|stuttgart|eindhoven|netherlands|amsterdam/.test(l))s+=14;
+  else if(/europe|eu|nordic|scandinavia|denmark|norway|austria|switzerland/.test(l))s+=8;
+  const sk=['solidworks','catia','fusion 360','creo','ansys','fea','cae','gd&t','dfm','dfmea','additive','am/alm','alm','sheet metal','bom','product development','mechanical design','cad'];
+  s+=Math.min(sk.filter(k=>t.includes(k)).length*4,30);
+  const rk=['mechanical','design engineer','product develop','manufacturing','simulation','aerospace','automotive','industrial','systems','additive','materials','prototyp','konstruk'];
+  s+=Math.min(rk.filter(k=>t.includes(k)).length*3,20);
+  return Math.min(Math.round(s),100);
+}
+
+// ─── SCORE RING ───────────────────────────────────────────
+function ring(sc,sz=46){
+  const cx=sz/2,cy=sz/2,r=sz/2-4.5,c=2*Math.PI*r,f=(sc/100)*c;
+  const col=sc>=70?'#00d97e':sc>=45?'#f7a535':'#f26d6d',g=sc>=70?'rgba(0,217,126,.6)':sc>=45?'rgba(247,165,53,.6)':'rgba(242,109,109,.6)';
+  return`<div style="position:relative;width:${sz}px;height:${sz}px;flex-shrink:0">
+    <svg width="${sz}" height="${sz}" style="transform:rotate(-90deg);position:absolute;top:0;left:0">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3.5"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="3.5"
+        stroke-dasharray="${f.toFixed(2)} ${c.toFixed(2)}" stroke-linecap="round" style="filter:drop-shadow(0 0 3px ${g})"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:${sz>40?11:9}px;font-weight:800;color:${col}">${sc}%</div>
+  </div>`;
+}
+
+// ─── RENDER RESULTS ───────────────────────────────────────
+function renderResults(){
+  const tf=document.getElementById('r-type')?.value||'all';
+  const cf=document.getElementById('r-country')?.value||'all';
+  const sf=parseInt(document.getElementById('r-min')?.value||'0');
+  const srt=document.getElementById('r-sort')?.value||'score';
+  const hasLoc=(r,terms)=>terms.some(t=>(r.location||'').toLowerCase().includes(t));
+  let list=scanRes.filter(r=>{
+    if(tf!=='all'&&r.type!==tf)return false;
+    if((r.score||0)<sf)return false;
+    if(cf==='se'&&!hasLoc(r,['sweden','sverige','gothenburg','stockholm','malmö','göteborg','lund','linköping','trollhättan']))return false;
+    if(cf==='de'&&!hasLoc(r,['germany','deutsch','münchen','berlin','hamburg','stuttgart','wolfsburg','munich']))return false;
+    if(cf==='nl'&&!hasLoc(r,['netherlands','nederland','eindhoven','amsterdam','rotterdam']))return false;
+    if(cf==='eu'&&(hasLoc(r,['sweden','germany','netherlands'])))return false;
+    return true;
+  });
+  if(srt==='score')list.sort((a,b)=>(b.score||0)-(a.score||0));
+  else if(srt==='company')list.sort((a,b)=>(a.company||'').localeCompare(b.company||''));
+  const el=document.getElementById('results-area');
+  document.getElementById('results-count').textContent=`${list.length} listings${list.length!==scanRes.length?` (filtered — ${scanRes.length} total)`:''} · scored locally`;
+  if(!list.length){el.innerHTML='<div class="empty">No results match these filters. Import some results first or adjust filters.</div>';return;}
+  const tl={thesis:'🎓 Thesis',internship:'💼 Internship',job:'🏢 Full-time'};
+  el.innerHTML=list.map(j=>{
+    const ri=scanRes.indexOf(j),sc=j.score||0,cls=sc>=70?'hi':sc>=45?'mi':'lo';
+    return`<div class="rcard ${cls}" id="ri-${ri}"><div class="rinn">
+      <div class="rmain">
+        <div class="rtit">${j.title||'Unknown'}</div>
+        <div class="rco">${j.company||'Unknown'}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px">
+          ${j.location?`<span class="tag tg">📍 ${j.location}</span>`:''}
+          <span class="tag tg">${tl[j.type]||'Job'}</span>
+          ${j.source?`<span class="tag tb">${j.source}</span>`:''}
+          ${j.posted?`<span class="tag tg">🕐 ${j.posted}</span>`:''}
+        </div>
+        ${j.description?`<div class="rdesc">${j.description.substring(0,320)}${j.description.length>320?'...':''}</div>`:''}
+      </div>
+      <div class="rsid">
+        ${ring(sc,48)}
+        <button class="btn btn-xs" onclick="trackRes(${ri})" style="width:100%;text-align:center">+ Track</button>
+        ${j.url?`<a href="${j.url}" target="_blank" style="font-size:11px;color:var(--blue);text-align:center;display:block">View ↗</a>`:''}
+      </div>
+    </div></div>`;
+  }).join('');
+}
+
+function trackRes(idx){
+  const j=scanRes[idx];if(!j)return;
+  if(apps.find(a=>a.company===j.company&&a.role===j.title)){alert('Already in tracker!');return;}
+  apps.push({id:Date.now().toString(),company:j.company||'Unknown',role:j.title||'Unknown',type:j.type||'internship',status:'saved',location:j.location||'EU',deadline:'',url:j.url||'',notes:(j.description||'').substring(0,150),dateAdded:new Date().toISOString().split('T')[0],matchScore:j.score||null,source:j.source||'scanner'});
+  sA();renderTrack();renderDash();
+  const el=document.getElementById('ri-'+idx);
+  if(el){const b=el.querySelector('.btn');if(b){b.textContent='✓ Added';b.disabled=true;b.style.background='rgba(0,217,126,.15)';b.style.color='var(--neon)';}}
+}
+
+function showTop3(){
+  const top=scanRes.filter(r=>r.score>=70).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3);
+  const el=document.getElementById('top3');
+  if(!top.length){el.style.display='none';return;}
+  el.style.display='block';
+  document.getElementById('top3-inner').innerHTML=top.map((j,i)=>`
+    <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:${i<2?'1px solid var(--bd)':'none'}">
+      ${ring(j.score||0,42)}
+      <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:12px">${j.title}</div><div style="font-size:11px;color:var(--blue)">${j.company}</div></div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <span class="tag tg">📍${(j.location||'').split(',')[0]}</span>
+        ${j.url?`<a href="${j.url}" target="_blank" style="font-size:11px;color:var(--blue)">View ↗</a>`:''}
+      </div>
+    </div>`).join('');
+  const qa=document.getElementById('qa-bar'),qi=document.getElementById('qa-info');
+  if(qa&&qi){qa.style.display='flex';qi.textContent=`${scanRes.length} listings in database · Top match: ${Math.max(...scanRes.map(r=>r.score||0))}% · Last scan ${ago(lastScan)}`;}
+}
+
+// ─── DASHBOARD ────────────────────────────────────────────
+function renderDash(){
+  document.getElementById('s0').textContent=apps.length;
+  document.getElementById('s1').textContent=apps.filter(a=>!['rejected','offer'].includes(a.status)).length;
+  document.getElementById('s2').textContent=apps.filter(a=>a.status==='interview').length;
+  document.getElementById('s3').textContent=apps.filter(a=>a.status==='offer').length;
+  const pc=document.getElementById('pipe-chart');
+  const cs=Object.entries(SCFG).map(([k,v])=>({l:v.l,c:v.c,n:apps.filter(a=>a.status===k).length})).filter(d=>d.n>0);
+  if(!cs.length){pc.innerHTML='<div class="empty" style="padding:12px;font-size:12px">Add applications to see</div>';}
+  else{const mx=Math.max(...cs.map(c=>c.n));pc.innerHTML=cs.map(c=>`<div class="chart-row"><div class="chart-lbl">${c.l}</div><div class="chart-trk"><div class="chart-fill" style="width:${Math.max(c.n/mx*100,8)}%;background:${c.c}">${c.n}</div></div></div>`).join('');}
+  const wc=document.getElementById('week-chart');
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));const s=d.toISOString().split('T')[0];return{d:d.toLocaleDateString('en',{weekday:'short'}),n:apps.filter(a=>a.dateAdded===s).length};});
+  const mx2=Math.max(...days.map(d=>d.n),1);
+  wc.innerHTML='<div class="wbar-row">'+days.map(d=>`<div class="wbc"><div class="wbf" style="height:${Math.max(d.n/mx2*72,2)}px;min-height:${d.n?'14px':'2px'}">${d.n||''}</div><div class="wbl">${d.d}</div></div>`).join('')+'</div>';
+}
+
+// ─── ASSESSMENT ───────────────────────────────────────────
+async function runAssess(){
+  const btn=document.getElementById('assess-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
+  const el=document.getElementById('assess-area');el.innerHTML='<div class="empty"><span class="spin"></span> Generating...</div>';
+  const stats={total:apps.length};Object.keys(SCFG).forEach(k=>stats[k]=apps.filter(a=>a.status===k).length);
+  const top=scanRes.filter(r=>(r.score||0)>=70).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3).map(r=>({title:r.title,company:r.company,score:r.score}));
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:`Career advisor for Prasanna Modi — MSc Product Development Chalmers Gothenburg 2025-2027. TCS/Parker Meggitt aerospace + DRDO radar + Volvo Cars project. SolidWorks CATIA FEA GD&T AM/ALM. Stats: ${JSON.stringify(stats)}. Top scan matches: ${JSON.stringify(top)}. Total results: ${scanRes.length}. Return ONLY JSON (no markdown): {"overallScore":65,"headline":"under 10 words","summary":"2-3 sentences","todayActions":["action 1","action 2","action 3"],"weeklyGoal":"goal","insight":"market insight 2025","edge":"how aerospace background differentiates Prasanna"}`}]})});
+    const d=await r.json();
+    const t=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    const m=t.match(/\{[\s\S]*\}/);
+    if(m){const a=JSON.parse(m[0]);renderAssess(a);}
+    else el.innerHTML='<div class="ae al">Could not parse assessment. Fill in your profile and try again.</div>';
+  }catch(e){
+    el.innerHTML='<div class="ai al"><span>ℹ️</span><span>Assessment works inside Claude.ai chat. If you\'re using the downloaded file, open NEXUS inside a Claude.ai conversation for this feature.</span></div>';
+  }
+  btn.disabled=false;btn.innerHTML='Run assessment';
+}
+
+function renderAssess(a){
+  const sc=a.overallScore||0,c=sc>=65?'var(--neon)':sc>=45?'var(--ora)':'var(--red)';
+  document.getElementById('assess-area').innerHTML=`
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="text-align:center;background:var(--na);border:1px solid rgba(0,217,126,.2);border-radius:10px;padding:12px 18px;flex-shrink:0">
+        <div style="font-size:42px;font-weight:900;color:${c};line-height:1">${sc}</div>
+        <div style="font-size:10px;color:var(--tx3);margin-top:3px;letter-spacing:.1em;font-weight:700">READINESS</div>
+      </div>
+      <div style="flex:1;min-width:180px">
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px">${a.headline||''}</div>
+        <div style="color:var(--tx2);line-height:1.7;font-size:12px">${a.summary||''}</div>
+        <div style="font-size:10px;color:var(--tx3);margin-top:5px">Generated ${new Date().toLocaleString('en-GB',{dateStyle:'short',timeStyle:'short'})}</div>
+      </div>
+    </div>
+    <div style="height:1px;background:var(--bd);margin:12px 0"></div>
+    <div class="g2">
+      <div>
+        <div style="font-size:10px;color:var(--blue);letter-spacing:.18em;margin-bottom:8px;font-weight:700">TODAY'S ACTIONS</div>
+        ${(a.todayActions||[]).map(ac=>`<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:var(--neon);font-weight:800;flex-shrink:0">→</span><span style="font-size:12px;line-height:1.55">${ac}</span></div>`).join('')}
+      </div>
+      <div>
+        <div style="font-size:10px;color:var(--neon);letter-spacing:.18em;margin-bottom:5px;font-weight:700">WEEKLY GOAL</div>
+        <div style="font-size:12px;line-height:1.65;margin-bottom:10px">${a.weeklyGoal||''}</div>
+        <div style="font-size:10px;color:var(--ora);letter-spacing:.18em;margin-bottom:5px;font-weight:700">MARKET INSIGHT</div>
+        <div style="font-size:12px;line-height:1.65;margin-bottom:8px">${a.insight||''}</div>
+        ${a.edge?`<div style="font-size:10px;color:var(--pur);letter-spacing:.18em;margin-bottom:5px;font-weight:700">YOUR EDGE</div><div style="font-size:12px;line-height:1.65;color:var(--pur)">${a.edge}</div>`:''}
+      </div>
+    </div>`;
+}
+
+// ─── TRACKER ─────────────────────────────────────────────
+function setFilt(f,btn){cFilt=f;document.querySelectorAll('#pane-track .fp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderTrack();}
+function toggleAF(){const f=document.getElementById('addform');f.style.display=f.style.display==='none'?'block':'none';}
+function addApp(){
+  const co=document.getElementById('fc').value.trim(),ro=document.getElementById('fr').value.trim();
+  if(!co||!ro){alert('Company and role required.');return;}
+  apps.push({id:Date.now().toString(),company:co,role:ro,location:document.getElementById('fl').value||'Sweden',type:document.getElementById('ft').value,status:document.getElementById('fst').value,deadline:document.getElementById('fdl').value,url:document.getElementById('fu').value,notes:document.getElementById('fn').value,dateAdded:new Date().toISOString().split('T')[0],matchScore:null,source:'manual'});
+  sA();['fc','fr','fu','fn','fdl'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('addform').style.display='none';renderTrack();renderDash();
+}
+function delApp(id){if(!confirm('Remove?'))return;apps=apps.filter(a=>a.id!==id);sA();renderTrack();renderDash();}
+function setStatus(id,s){const a=apps.find(a=>a.id===id);if(a){a.status=s;sA();renderTrack();renderDash();}}
+function renderTrack(){
+  const srt=document.getElementById('sortsel')?.value||'date';
+  let list=apps.filter(a=>cFilt==='all'||a.type===cFilt);
+  if(srt==='date')list.sort((a,b)=>b.dateAdded.localeCompare(a.dateAdded));
+  else if(srt==='score')list.sort((a,b)=>(b.matchScore||0)-(a.matchScore||0));
+  else if(srt==='company')list.sort((a,b)=>a.company.localeCompare(b.company));
+  else if(srt==='deadline')list.sort((a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9'));
+  const el=document.getElementById('tlist');
+  if(!list.length){el.innerHTML='<div class="card empty">No applications yet. Click "+ Add" or use Scanner to find roles.</div>';return;}
+  el.innerHTML='<div class="card">'+list.map(a=>{
+    const sc=a.matchScore,st=SCFG[a.status]||SCFG.saved,tc=TCFG[a.type]||TCFG.internship;
+    const opts=Object.entries(SCFG).map(([k,v])=>`<option value="${k}"${k===a.status?' selected':''}>${v.l}</option>`).join('');
+    return`<div class="arow">
+      <div style="font-size:18px;flex-shrink:0;width:26px;text-align:center">${tc.i}</div>
+      <div class="am"><div class="aco">${a.company}</div><div class="aro">${a.role}</div>
+        <div class="amet"><span class="tag tg">📍${a.location}</span>${a.source&&a.source!=='manual'?`<span class="tag tb">${a.source}</span>`:''}${a.deadline?`<span class="tag to">⏰${a.deadline}</span>`:''}</div>
+      </div>
+      <div class="aact">
+        ${sc!=null?ring(sc,38):`<div style="font-size:11px;color:var(--tx3);min-width:38px;text-align:center">—</div>`}
+        <select class="ssel" style="color:${st.c};border-color:${st.c}44" onchange="setStatus('${a.id}',this.value)">${opts}</select>
+        ${a.url?`<a href="${a.url}" target="_blank" style="font-size:11px;color:var(--blue)">↗</a>`:''}
+        <button onclick="delApp('${a.id}')" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;padding:0 2px">✕</button>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+// ─── GMAIL ────────────────────────────────────────────────
+function gmailFull(){
+  const p='NEXUS GMAIL SCAN: Scan my Gmail inbox for all job application emails from the last 120 days. Search for: (1) confirmations — thank you for applying, received your application, vi har mottagit din ansökan, wir haben Ihre Bewerbung erhalten (2) rejections — unfortunately, dessvärre, leider, Absage (3) interview invites — interview, intervju, Vorstellungsgespräch (4) LinkedIn/Indeed job alert emails with specific listings (5) recruiter outreach. List each email clearly with: company, role, status (applied/rejected/interview/lead), date, 1-line summary. ↗';
+  if(typeof sendPrompt==='function')sendPrompt(p);
+  else{navigator.clipboard.writeText(p).catch(()=>{});alert('Prompt copied! Paste it into Claude.ai to scan your Gmail.');}
+}
+function gmailUrgent(){
+  const p='NEXUS URGENT GMAIL: Check my Gmail for anything needing action TODAY — interview invites, assessment deadlines, offers waiting for reply, emails waiting over 3 days. List with date and exactly what I need to do. ↗';
+  if(typeof sendPrompt==='function')sendPrompt(p);
+  else{navigator.clipboard.writeText(p).catch(()=>{});alert('Prompt copied! Paste it into Claude.ai.');}
+}
+function addFromGmail(){
+  const co=document.getElementById('gco').value.trim();if(!co){alert('Enter a company name.');return;}
+  apps.push({id:Date.now().toString(),company:co,role:document.getElementById('gro').value||'Unknown',type:'internship',status:document.getElementById('gst').value,location:'Sweden',deadline:'',url:'',notes:document.getElementById('gnotes').value,dateAdded:document.getElementById('gdt').value||new Date().toISOString().split('T')[0],matchScore:null,source:'gmail'});
+  sA();['gco','gro','gnotes'].forEach(id=>document.getElementById(id).value='');
+  renderTrack();renderDash();
+  const b=document.getElementById('gbadge');b.style.display='inline';b.textContent=apps.filter(a=>a.source==='gmail').length;
+}
+
+// ─── PROFILE ─────────────────────────────────────────────
+function fillProf(){
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v||'';};
+  s('pn',prof.name);s('pe',prof.email);s('pli',prof.linkedin);s('psk',prof.skills);
+  s('pro',prof.roles);s('pla',prof.langs);s('ploc',prof.locs);s('pres',prof.resume);
+}
+function saveProf(){
+  prof={name:document.getElementById('pn').value,email:document.getElementById('pe').value,linkedin:document.getElementById('pli').value,skills:document.getElementById('psk').value,roles:document.getElementById('pro').value,langs:document.getElementById('pla').value,locs:document.getElementById('ploc').value,resume:document.getElementById('pres').value};
+  ST.set(SK.P,JSON.stringify(prof));
+  const el=document.getElementById('psaved');el.style.display='inline';setTimeout(()=>el.style.display='none',2000);
+}
+
+init();
+</script>
+</body>
+</html>
