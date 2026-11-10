@@ -1,0 +1,10 @@
+{
+	"autodeskProduct": "Fusion360",
+	"type": "script",
+	"author": "",
+	"description": {
+		"": "Builds the demo L-bracket and neighbouring part with named parameters and intent attributes."
+	},
+	"supportedOS": "windows|mac",
+	"editEnabled": true
+}

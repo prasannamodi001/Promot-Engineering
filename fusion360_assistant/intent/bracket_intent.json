@@ -1,0 +1,19 @@
+{
+  "units": "mm",
+  "status": "DRAFT - engineer must approve before use",
+  "locked_entities": ["hole_1", "hole_2", "mating_face"],
+  "locked_parameters": ["base_length", "base_width", "hole_spacing", "hole_edge_offset", "hole_diameter", "neighbour_z"],
+  "editable_parameters": {
+    "upright_height": {"min": 40, "max": 80},
+    "upright_thickness": {"min": 6, "max": 15}
+  },
+  "rules": {
+    "min_wall_thickness_mm": 5,
+    "position_tolerance_mm": 0.001,
+    "angle_tolerance_deg": 0.01,
+    "clearance_tolerance_mm": 0.01,
+    "max_mass_change_percent": 15,
+    "max_features_affected": 5
+  },
+  "clearance": {"face": "upright_top", "neighbour": "neighbour_bottom"}
+}
