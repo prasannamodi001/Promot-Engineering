@@ -226,28 +226,47 @@ def _build_fillets(root):
 
 
 def _build_holes(root, v):
+    # Design intent, with the minimum set of constraints:
+    #   hole_1: X = base_length - hole_edge_offset, Y = base_width / 2 (from origin)
+    #   hole_2: same Y as hole_1 (horizontal constraint), hole_spacing to the left
+    #   both:   hole_diameter (hole_2 via an equal constraint)
+    # A first version gave each hole its own X and Y dimensions from the origin;
+    # Fusion rejected one of them with VCS_SKETCH_OVER_CONSTRAINTS.
     sk = root.sketches.add(root.xYConstructionPlane)
     sk.name = "Sk_Holes"
     dims = sk.sketchDimensions
+    cons = sk.geometricConstraints
+    H = adsk.fusion.DimensionOrientations.HorizontalDimensionOrientation
+    V = adsk.fusion.DimensionOrientations.VerticalDimensionOrientation
     y = v["base_width"] / 2
     r = v["hole_diameter"] / 2
-    centres = [
-        ("base_length - hole_edge_offset", v["base_length"] - v["hole_edge_offset"]),
-        ("base_length - hole_edge_offset - hole_spacing",
-         v["base_length"] - v["hole_edge_offset"] - v["hole_spacing"]),
-    ]
-    for x_expr, x in centres:
-        c = sk.sketchCurves.sketchCircles.addByCenterRadius(_p(x, y), r)
-        d_x = dims.addDistanceDimension(
-            sk.originPoint, c.centerSketchPoint,
-            adsk.fusion.DimensionOrientations.HorizontalDimensionOrientation, _p(x, -1.5))
-        d_x.parameter.expression = x_expr
-        d_y = dims.addDistanceDimension(
-            sk.originPoint, c.centerSketchPoint,
-            adsk.fusion.DimensionOrientations.VerticalDimensionOrientation, _p(x + 1.0, y / 2))
-        d_y.parameter.expression = "base_width / 2"
-        d_d = dims.addDiameterDimension(c, _p(x + r + 0.5, y + r + 0.5))
-        d_d.parameter.expression = "hole_diameter"
+    x1 = v["base_length"] - v["hole_edge_offset"]
+    x2 = x1 - v["hole_spacing"]
+
+    circles = sk.sketchCurves.sketchCircles
+    c1 = circles.addByCenterRadius(_p(x1, y), r)
+    c2 = circles.addByCenterRadius(_p(x2, y), r)
+    p1, p2 = c1.centerSketchPoint, c2.centerSketchPoint
+
+    def step(label, fn):
+        # Name the failing step: Fusion's sketch errors do not say which entity.
+        try:
+            return fn()
+        except RuntimeError as e:
+            raise RuntimeError("Sk_Holes step '{}' failed: {}".format(label, e))
+
+    def dim(label, a, b, orient, text_pt, expr):
+        d = step(label, lambda: dims.addDistanceDimension(a, b, orient, text_pt))
+        step(label + " expression", lambda: setattr(d.parameter, "expression", expr))
+
+    step("hole_2 level with hole_1", lambda: cons.addHorizontalPoints(p1, p2))
+    dim("hole_1 X", sk.originPoint, p1, H, _p(x1, -1.5), "base_length - hole_edge_offset")
+    dim("hole_1 Y", sk.originPoint, p1, V, _p(x1 + 1.0, y / 2), "base_width / 2")
+    dim("hole_spacing", p2, p1, H, _p((x1 + x2) / 2, y + 1.5), "hole_spacing")
+    d_d = step("hole_1 diameter",
+               lambda: dims.addDiameterDimension(c1, _p(x1 + r + 0.5, y + r + 0.5)))
+    d_d.parameter.expression = "hole_diameter"
+    step("hole_2 equal to hole_1", lambda: cons.addEqual(c1, c2))
 
     profs = adsk.core.ObjectCollection.create()
     for i in range(sk.profiles.count):
